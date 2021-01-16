@@ -211,7 +211,7 @@ python3.7 myanimebot.py
 
 ### MyAnimeBot as a daemon
 
-If you want, **MyAnimeBot** can be configured to run in the background, to do that you have to copy the systemd's service file to the correct directory as root:
+If you want, **MyAnimeBot** can be configured to run in the background, to do that you have to copy the **systemd**'s service file to the correct directory as **root**:
 
 ```shell
 exit
@@ -232,14 +232,14 @@ If you want to start **MyAnimeBot** at the boot of your machine:
 systemctl enable myanimebot
 ```
 
-Also, you can type the following command to create an alias command to display the logs in realtime with the user you want:
+Also, you can type the following command to create an *alias* command to display the logs in realtime with the user you want:
 
 ```shell
-echo "alias mab='tail -f -n 200 /opt/MyAnimeBot/myanimebot.log'" >> ~/.bashrc; source ~/.bashrc
+echo "alias myanimebot='tail -f -n 200 /opt/MyAnimeBot/myanimebot.log'" >> ~/.bashrc; source ~/.bashrc
 ```
 
-To access the logs, you can now simply type:
+To access the logs, you can now simply type the command:
 
 ```shell
-mab
+myanimebot
 ```
