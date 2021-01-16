@@ -13,7 +13,7 @@ We can now install the required packages the installation process and for **MyAn
 ```shell
 curl -LsS "https://downloads.mariadb.com/MariaDB/mariadb_repo_setup" | bash
 yum groupinstall -y 'Development Tools'
-yum install -y wget git MariaDB-client MariaDB-shared MariaDB-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel gdbm-devel xz-devel systemtap-sdt-devel expat-devel mesa-libGL-devel gmp-devel libX11-devel libappstream-glib libffi-devel python-rpm-macros tcl-devel tk-devel
+yum install -y git MariaDB-client MariaDB-shared MariaDB-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel gdbm-devel xz-devel systemtap-sdt-devel expat-devel mesa-libGL-devel gmp-devel libX11-devel libappstream-glib libffi-devel python-rpm-macros tcl-devel tk-devel
 ```
 
 We will also create the service account **mab**:
@@ -91,11 +91,9 @@ This is not really a complicated step, but it will take some time.
 The first step is to download the source from the official website:
 
 ```shell
-cd /opt
-wget https://www.python.org/ftp/python/3.7.9/Python-3.7.9.tar.xz
-tar -xvf Python-3.7.9.tar.xz
-rm -f Python-3.7.9.tar.xz
-cd Python-3.7.9
+curl https://www.python.org/ftp/python/3.7.9/Python-3.7.9.tar.xz -o /tmp/Python-3.7.9.tar.xz
+tar -xvf /tmp/Python-3.7.9.tar.xz -C /opt
+cd /opt/Python-3.7.9
 ```
 
 > *Take note that the latest version of Python during the redaction of this documentation was the version *3.7.9*. Please adapt the procedure if a newer minor version for **Python 3.7** is available.*
@@ -106,19 +104,16 @@ We can now compile **Python 3.7** from its source:
 ./configure --enable-optimizations
 make
 make altinstall
-echo "export PATH=$PATH:/usr/local/bin" >> /etc/bashrc
-source ~/.bashrc
+echo "export PATH=$PATH:/usr/local/bin" >> /etc/bashrc; source ~/.bashrc
 python3.7 --version
 ```
 
 > *It should return "**Python 3.7.9**"*
 
-
 If everything is OK, we can continue by installing **pip** on our new **Python** installation:
 
 ```shell
-curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-python3.7 get-pip.py
+curl -LsS https://bootstrap.pypa.io/get-pip.py | python3.7
 ```
 
 You can validate the installation with the following command:
@@ -158,8 +153,7 @@ https://discordapp.com/oauth2/authorize?scope=bot&permissions=523328&client_id=<
 Download the **MyAnimeBot**'s files from **Github**:
 
 ```shell
-cd /opt
-git clone https://github.com/Penta/MyAnimeBot.git
+git clone https://github.com/Penta/MyAnimeBot.git /opt/MyAnimeBot
 chown mab:mab -R /opt/MyAnimeBot
 ```
 
@@ -178,7 +172,7 @@ python3.7 -m pip install -r requirements.txt
 
 > *Optionally, you can also install the requirements for the development environment:*
 >
-> ```python3.7 -m pip install -r ./tests/requirements.txt```
+> ```python3.7 -m pip install -r tests/requirements.txt```
 
 To simplify the next actions, we will generate some variables that will be used later (please modify the values to your needs):
 
@@ -244,7 +238,7 @@ Also, you can type the following command to create an alias command to display t
 echo "alias mab='tail -f -n 200 /opt/MyAnimeBot/myanimebot.log'" >> ~/.bashrc; source ~/.bashrc
 ```
 
-To access to the logs, you can now simply type:
+To access the logs, you can now simply type:
 
 ```shell
 mab
