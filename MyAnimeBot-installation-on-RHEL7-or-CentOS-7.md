@@ -71,7 +71,7 @@ export DB_USER=myanimebot
 export DB_PASSWORD=
 ```
 
-> *Please give a value for the variable **DB_PASSWORD** with a securised password that the application will use.*
+>🛑 *Please give a value for the variable **DB_PASSWORD** with a securised password that the application will use.*
 
 Then execute this command to create everything that is needed for **MyAnimeBot**:
 
@@ -86,7 +86,7 @@ For **MyAnimeBot**, we will need the version *3.7.x* of **Python**, this version
 
 This is not really a complicated step, but it will take some time.
 
-> *This will not impact the other installations of Python on your server.*
+>ℹ️ *This will not impact the other installations of Python on your server.*
 
 The first step is to download the source from the official website:
 
@@ -96,7 +96,7 @@ tar -xvf /tmp/Python-3.7.9.tar.xz -C /opt
 cd /opt/Python-3.7.9
 ```
 
-> *Take note that the latest version of Python during the redaction of this documentation was the version *3.7.9*. Please adapt the procedure if a newer minor version for **Python 3.7** is available.*
+>ℹ️ *Take note that the latest version of Python during the redaction of this documentation was the version *3.7.9*. Please adapt the procedure if a newer minor version for **Python 3.7** is available.*
 
 We can now compile **Python 3.7** from its source:
 
@@ -108,7 +108,7 @@ echo "export PATH=$PATH:/usr/local/bin" >> /etc/bashrc; source ~/.bashrc
 python3.7 --version
 ```
 
-> *It should return "**Python 3.7.9**"*
+>⚠️ *It should return "**Python 3.7.9**"*
 
 If everything is OK, we can continue by installing **pip** on our new **Python** installation:
 
@@ -144,7 +144,7 @@ You can now invite your bot on your **Discord** servers by using this URL:
 ```xml
 https://discordapp.com/oauth2/authorize?scope=bot&permissions=523328&client_id=<YOUR_BOT_ID>
 ```
-> *Please replace **<YOUR_BOT_ID>** with the bot ID that you got sooner in this documentation (not the token).*
+>⚠️ *Please replace **<YOUR_BOT_ID>** with the bot ID that you got sooner in this documentation (not the token).*
 
 ## Installation of MyAnimeBot
 
@@ -170,7 +170,7 @@ Then, we need to install the **pip** modules needed for **MyAnimeBot**:
 python3.7 -m pip install -r requirements.txt
 ```
 
-> *Optionally, you can also install the requirements for the development environment:*
+>ℹ️ *Optionally, you can also install the requirements for the development environment:*
 >
 > ```python3.7 -m pip install -r tests/requirements.txt```
 
@@ -184,7 +184,7 @@ export DB_PASSWORD=
 export DISCORD_TOKEN=
 ```
 
-> *Please give a value for the variable **DB_PASSWORD** with the password that you gave during the creation of the DB user in a previous step.
+>🛑 *Please give a value for the variable **DB_PASSWORD** with the password that you gave during the creation of the DB user in a previous step.
 Also please give a value for the variable **DISCORD_TOKEN** with the Discord token that you kept safely in a previous step as well.*
 
 The following command will generate the configuration file for **MyAnimeBot**:
@@ -207,7 +207,7 @@ Now everything should be ready for **MyAnimeBot**, you can start it manually to 
 python3.7 myanimebot.py
 ```
 
-> *The bot should start without any error.*
+>ℹ️ *The bot should start without any error.*
 
 ### MyAnimeBot as a daemon
 
