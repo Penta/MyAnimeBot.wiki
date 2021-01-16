@@ -154,7 +154,7 @@ Download the **MyAnimeBot**'s files from **Github**:
 
 ```shell
 git clone https://github.com/Penta/MyAnimeBot.git /opt/MyAnimeBot
-chown mab:mab -R /opt/MyAnimeBot
+chown mab: -R /opt/MyAnimeBot
 ```
 
 We will now use the **mab** user to perform the nexts actions:
